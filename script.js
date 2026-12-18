@@ -16,8 +16,12 @@ const musica = new Audio("/sons/luna-rise-part-one.mp3");
 const audioBeep = new Audio("/sons/beep.mp3");
 const audioPlay = new Audio("/sons/play.wav");
 const audioPause = new Audio("/sons/pause.mp3");
-const killah = new Audio("/sons/look-at-me.mp3");
+const work = new Audio("/sons/work.mp3");
+const lookAtMe = new Audio("/sons/look-at-me.mp3");
 const hiss = new Audio("/sons/hiss.mp3");
+const jealousType = new Audio("/sons/jealous-type.mp3");
+const hypnotize = new Audio("/sons/hypnotize.mp3");
+const music = document.querySelector(".app__card-primary-button-audio");
 
 let tempoDecorridoEmSegundos = 5;
 let intervaloId = null;
@@ -25,10 +29,10 @@ let intervaloId = null;
 musica.loop = true;
 
 musicaFocoInput.addEventListener("change", () => {
-  if (musica.paused) {
-    musica.play();
+  if (work.paused) {
+    work.play();
   } else {
-    musica.pause();
+    work.pause();
   }
 });
 
@@ -48,13 +52,6 @@ longoBt.addEventListener("click", () => {
   tempoDecorridoEmSegundos = 49;
   alterarContexto("hiss");
   longoBt.classList.add("active");
-  musicaFocoInput.addEventListener("change", () => {
-    if (hiss.paused) {
-      hiss.play();
-    } else {
-      hiss.pause();
-    }
-  });
 });
 
 jealousTypeBt.addEventListener("click", () => {
@@ -67,6 +64,7 @@ hypnotizeBt.addEventListener("click", () => {
   tempoDecorridoEmSegundos = 900;
   alterarContexto("hypnotize");
   hypnotizeBt.classList.add("active");
+  music.source;
 });
 
 function alterarContexto(contexto) {
@@ -99,6 +97,7 @@ function alterarContexto(contexto) {
     default:
       break;
   }
+  music.setAttribute("src", `/sons/${contexto}.mp3`);
 }
 
 const contagemRegressiva = () => {
