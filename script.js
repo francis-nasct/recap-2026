@@ -40,6 +40,9 @@ hypnotizeBt.addEventListener("click", () => {
 });
 
 function alterarContexto(contexto) {
+  btnPlay.textContent = "▶";
+  barraProgresso.value = 0;
+  tempoAtualEl.textContent = "0:00";
   botoes.forEach(function (contexto) {
     contexto.classList.remove("active");
   });

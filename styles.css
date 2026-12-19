@@ -13,7 +13,7 @@
 [data-contexto="work"] {
   --main-bg-color: linear-gradient(
     180deg,
-    #8b1ff8 0%,
+    #3b4cca 0%,
     #041832 48.44%,
     #01080e 100%
   );
@@ -31,7 +31,7 @@
 [data-contexto="hiss"] {
   --main-bg-color: linear-gradient(
     180deg,
-    #1875e9 0%,
+    #8b1ff8 0%,
     #041832 48.44%,
     #01080e 100%
   );
@@ -40,7 +40,7 @@
 [data-contexto="jealous-type"] {
   --main-bg-color: linear-gradient(
     180deg,
-    #8b1ff8 0%,
+    #0f725c 0%,
     #041832 48.44%,
     #01080e 100%
   );
@@ -49,7 +49,7 @@
 [data-contexto="hypnotize"] {
   --main-bg-color: linear-gradient(
     180deg,
-    #1875e9 0%,
+    #3b4cca 0%,
     #041832 48.44%,
     #01080e 100%
   );
@@ -83,7 +83,8 @@ h6 {
 }
 
 .app img {
-  width: 300px;
+  width: 250px;
+  border-radius: 30px;
 }
 
 .app__logo-figure {
@@ -96,10 +97,20 @@ h6 {
   width: 99rem;
   margin: 0 auto;
   display: flex;
-  justify-content: space-between;
+  justify-content: space-around;
   align-items: center;
   gap: 4rem;
   flex-wrap: wrap;
+}
+
+.app__header-title {
+  margin: 40px auto;
+  line-height: 150%;
+  font-size: 5.2rem;
+  font-style: normal;
+  color: var(--color-secondary);
+  font-weight: 200;
+  max-width: 46rem;
 }
 
 .app__title {
