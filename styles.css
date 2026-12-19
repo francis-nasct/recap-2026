@@ -180,28 +180,67 @@ h6 {
   font-weight: 400;
 }
 
+/*--------------------------------------*/
 .app__card-primary-button-wrapper {
   display: flex;
   align-items: center;
   justify-content: center;
-}
-
-.app__card-primary-button {
+  max-width: 400px;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
   padding: 0.8rem;
-  width: 12rem;
+  width: 40rem;
   color: var(--color-secondary);
   border: none;
   cursor: pointer;
   outline: inherit;
   border-radius: 3.2rem;
   background: var(--linear-botes);
-  margin-top: 3.2rem;
+  margin: 3.2rem auto 0;
   font-size: 1.8rem;
+  gap: 1rem;
+}
+
+.app__card-primary-button {
   display: flex;
   align-items: center;
   justify-content: center;
+  width: 36px;
+  height: 36px;
+  margin: 0;
+  padding: 0.8rem;
+  color: #333;
+  border: none;
+  cursor: pointer;
+  outline: inherit;
+  border-radius: 50%;
+  background-color: lightblue;
+  font-size: 14px;
   gap: 1rem;
+  flex-shrink: 0;
+  transition: transform 0.15s ease;
 }
+
+.app__card-primary-button:hover {
+  transform: scale(1.08);
+}
+
+.app__card-primary-button__time {
+  color: #333;
+  font-size: 13px;
+  font-weight: bold;
+  min-width: 32px;
+  text-align: center;
+}
+
+.app__card-primary-button__progress {
+  flex: 1;
+  cursor: pointer;
+  accent-color: lightblue; /* Cor da barra e da bolinha no Chrome e Firefox */
+  height: 6px;
+}
+
+/*--------------------------------------*/
 
 .app__footer {
   display: flex;
