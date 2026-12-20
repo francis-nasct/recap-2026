@@ -13,6 +13,11 @@ const lookAtMe = new Audio("/sons/look-at-me.mp3");
 const hiss = new Audio("/sons/hiss.mp3");
 const jealousType = new Audio("/sons/jealous-type.mp3");
 const hypnotize = new Audio("/sons/hypnotize.mp3");
+const audio = document.getElementById("app__card-primary-button-audio");
+const btnPlay = document.getElementById("start-pause");
+const barraProgresso = document.getElementById("barra-progresso");
+const tempoAtualEl = document.getElementById("tempo-atual");
+const tempoTotalEl = document.getElementById("tempo-total");
 
 focoBt.addEventListener("click", () => {
   alterarContexto("work");
@@ -74,20 +79,12 @@ function alterarContexto(contexto) {
   audio.setAttribute("src", `/sons/${contexto}.mp3`);
 }
 
-const audio = document.getElementById("app__card-primary-button-audio");
-const btnPlay = document.getElementById("start-pause");
-const barraProgresso = document.getElementById("barra-progresso");
-const tempoAtualEl = document.getElementById("tempo-atual");
-const tempoTotalEl = document.getElementById("tempo-total");
-
-// Formata segundos (ex: 95) para "1:35"
 function formatarTempo(segundos) {
   const min = Math.floor(segundos / 60);
   const seg = Math.floor(segundos % 60);
   return `${min}:${seg.toString().padStart(2, "0")}`;
 }
 
-// 1. Tocar ou pausar ao clicar no botão
 btnPlay.addEventListener("click", () => {
   if (audio.paused) {
     audio.play();
@@ -100,12 +97,10 @@ btnPlay.addEventListener("click", () => {
   }
 });
 
-// 2. Exibir a duração total assim que o áudio carregar os metadados
 audio.addEventListener("loadedmetadata", () => {
   tempoTotalEl.textContent = formatarTempo(audio.duration);
 });
 
-// 3. Atualizar a barra e o tempo atual enquanto o áudio toca
 audio.addEventListener("timeupdate", () => {
   if (audio.duration) {
     const progresso = (audio.currentTime / audio.duration) * 100;
@@ -114,7 +109,6 @@ audio.addEventListener("timeupdate", () => {
   }
 });
 
-// 4. Permitir que o usuário clique/arraste a barra para pular para outro trecho
 barraProgresso.addEventListener("input", () => {
   if (audio.duration) {
     const novoTempo = (barraProgresso.value / 100) * audio.duration;
@@ -122,7 +116,6 @@ barraProgresso.addEventListener("input", () => {
   }
 });
 
-// 5. Resetar o botão quando o áudio chegar ao fim
 audio.addEventListener("ended", () => {
   btnPlay.textContent = "▶";
   barraProgresso.value = 0;
