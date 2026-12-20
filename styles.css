@@ -105,15 +105,10 @@ h6 {
 
 .app__header-title {
   margin: 40px auto;
-  line-height: 150%;
-  font-size: 5.2rem;
-  font-style: normal;
-  color: var(--color-secondary);
-  font-weight: 200;
-  max-width: 46rem;
 }
 
-.app__title {
+.app__title,
+.app__header-title {
   line-height: 150%;
   font-size: 5.2rem;
   font-style: normal;
@@ -148,6 +143,7 @@ h6 {
   display: flex;
   align-items: center;
   justify-content: center;
+  flex-wrap: wrap;
   gap: 1.6rem;
 }
 
@@ -276,5 +272,18 @@ h6 {
 
   .app__title {
     font-size: 2.6rem;
+  }
+
+  .app__card-primary-button-wrapper {
+    width: auto;
+  }
+
+  .app__card-primary-button__progress {
+    width: 15rem;
+  }
+
+  app__card-primary-button {
+    width: 30px;
+    height: 30px;
   }
 }
