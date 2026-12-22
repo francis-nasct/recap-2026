@@ -1,49 +1,49 @@
-const btnAdicionarTarefa = document.querySelector(".app__button--add-task");
-const formAdicionarTarefa = document.querySelector(".app__form-add-task");
+const btnAdicionarFilme = document.querySelector(".app__button--add-movie");
+const formAdicionarFilme = document.querySelector(".app__form-add-movie");
 const textarea = document.querySelector(".app__form-textarea");
-const ulTarefas = document.querySelector(".app__section-task-list");
+const ulFilmes = document.querySelector(".app__section-movie-list");
 const btCancelar = document.querySelector(".app__form-footer__button--cancel");
-const btRemoverTarefasConcluidas = document.querySelector(
+const btRemoverFilmesConcluidos = document.querySelector(
   "#btn-remover-concluidas",
 );
-const btRemoverTarefasTodas = document.querySelector("#btn-remover-todas");
+const btRemoverFilmesTodos = document.querySelector("#btn-remover-todas");
 
-let tarefas = JSON.parse(localStorage.getItem("tarefas")) || [];
-let tarefaSelecionada = null;
-let liTarefaSelecionada = null;
+let filmes = JSON.parse(localStorage.getItem("filmes")) || [];
+let filmeSelecionado = null;
+let liFilmeSelecionado = null;
 
-function atualizarTarefas() {
-  localStorage.setItem("tarefas", JSON.stringify(tarefas));
+function atualizarFilmes() {
+  localStorage.setItem("filmes", JSON.stringify(filmes));
 }
 
-function criarElementoTarefa(tarefa) {
+function criarElementoFilme(filme) {
   const li = document.createElement("li");
-  li.classList.add("app__section-task-list-item");
+  li.classList.add("app__section-movie-list-item");
 
   const svg = document.createElement("svg");
   svg.innerHTML = `
-        <svg class="app__section-task-icon-status" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <svg class="app__section-movie-icon-status" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
             <circle cx="12" cy="12" r="12" fill="#FFF"></circle>
             <path d="M9 16.1719L19.5938 5.57812L21 6.98438L9 18.9844L3.42188 13.4062L4.82812 12L9 16.1719Z" fill="#01080E"></path>
         </svg>
     `;
 
   svg.onclick = () => {
-    if (tarefa.completa) {
-      li.classList.remove("app__section-task-list-item-complete");
+    if (filme.completa) {
+      li.classList.remove("app__section-movie-list-item-complete");
       li.querySelector("button").removeAttribute("disabled");
-      tarefa.completa = false;
+      filme.completa = false;
     } else {
-      li.classList.add("app__section-task-list-item-complete");
+      li.classList.add("app__section-movie-list-item-complete");
       li.querySelector("button").setAttribute("disabled", "disabled");
-      tarefa.completa = true;
+      filme.completa = true;
     }
-    atualizarTarefas();
+    atualizarFilmes();
   };
 
   const paragrafo = document.createElement("p");
-  paragrafo.textContent = tarefa.descricao;
-  paragrafo.classList.add("app__section-task-list-item-description");
+  paragrafo.textContent = filme.descricao;
+  paragrafo.classList.add("app__section-movie-list-item-description");
 
   const botao = document.createElement("button");
   botao.classList.add("app_button-edit");
@@ -51,8 +51,8 @@ function criarElementoTarefa(tarefa) {
     const novaDescricao = prompt("Qual é o novo nome do filme?");
     if (novaDescricao) {
       paragrafo.textContent = novaDescricao; //camada visual
-      tarefa.descricao = novaDescricao; //camada de dados
-      atualizarTarefas();
+      filme.descricao = novaDescricao; //camada de dados
+      atualizarFilmes();
     }
   };
   const imagemBotao = document.createElement("img");
@@ -63,24 +63,24 @@ function criarElementoTarefa(tarefa) {
   li.append(paragrafo);
   li.append(botao);
 
-  if (tarefa.completa) {
-    li.classList.add("app__section-task-list-item-complete");
+  if (filme.completa) {
+    li.classList.add("app__section-movie-list-item-complete");
     botao.setAttribute("disabled", "disabled");
   } else {
     li.onclick = () => {
       document
-        .querySelectorAll(".app__section-task-list-item-active")
+        .querySelectorAll(".app__section-movie-list-item-active")
         .forEach((elemento) => {
-          elemento.classList.remove("app__section-task-list-item-active");
+          elemento.classList.remove("app__section-movie-list-item-active");
         });
-      if (tarefaSelecionada == tarefa) {
-        tarefaSelecionada = null;
-        liTarefaSelecionada = null;
+      if (filmeSelecionado == filme) {
+        filmeSelecionado = null;
+        liFilmeSelecionado = null;
         return;
       }
-      tarefaSelecionada = tarefa;
-      liTarefaSelecionada = li;
-      li.classList.add("app__section-task-list-item-active");
+      filmeSelecionado = filme;
+      liFilmeSelecionado = li;
+      li.classList.add("app__section-movie-list-item-active");
     };
   }
 
@@ -89,58 +89,56 @@ function criarElementoTarefa(tarefa) {
 
 function limparFormulario() {
   textarea.value = "";
-  formAdicionarTarefa.classList.add("hidden");
+  formAdicionarFilme.classList.add("hidden");
 }
 
 btCancelar.addEventListener("click", limparFormulario);
 
-btnAdicionarTarefa.addEventListener("click", () => {
-  formAdicionarTarefa.classList.toggle("hidden");
+btnAdicionarFilme.addEventListener("click", () => {
+  formAdicionarFilme.classList.toggle("hidden");
   textarea.focus();
 });
 
-formAdicionarTarefa.addEventListener("submit", (evento) => {
+formAdicionarFilme.addEventListener("submit", (evento) => {
   evento.preventDefault();
-  const tarefa = {
+  const filme = {
     descricao: textarea.value,
   };
-  tarefas.push(tarefa);
-  const elementoTarefa = criarElementoTarefa(tarefa);
-  ulTarefas.append(elementoTarefa);
-  atualizarTarefas();
+  filmes.push(filme);
+  const elementoFilme = criarElementoFilme(filme);
+  ulFilmes.append(elementoFilme);
+  atualizarFilmes();
   textarea.value = "";
-  formAdicionarTarefa.classList.add("hidden");
+  formAdicionarFilme.classList.add("hidden");
 });
 
-tarefas.forEach((tarefa) => {
-  const elementoTarefa = criarElementoTarefa(tarefa);
-  ulTarefas.append(elementoTarefa);
+filmes.forEach((filme) => {
+  const elementoFilme = criarElementoFilme(filme);
+  ulFilmes.append(elementoFilme);
 });
 
 document.addEventListener("focoFinalizado", () => {
-  if (tarefaSelecionada && liTarefaSelecionada) {
-    liTarefaSelecionada.classList.remove("app__section-task-list-item-active");
-    liTarefaSelecionada.classList.add("app__section-task-list-item-complete");
-    liTarefaSelecionada
+  if (filmeSelecionado && liFilmeSelecionado) {
+    liFilmeSelecionado.classList.remove("app__section-movie-list-item-active");
+    liFilmeSelecionado.classList.add("app__section-movie-list-item-complete");
+    liFilmeSelecionado
       .querySelector("button")
       .setAttribute("disabled", "disabled");
-    tarefaSelecionada.completa = true;
-    atualizarTarefas();
+    filmeSelecionado.completa = true;
+    atualizarFilmes();
   }
 });
 
-const removerTarefas = (somenteCompletas) => {
+const removerFilmes = (somenteCompletas) => {
   const seletor = somenteCompletas
-    ? ".app__section-task-list-item-complete"
-    : ".app__section-task-list-item";
+    ? ".app__section-movie-list-item-complete"
+    : ".app__section-movie-list-item";
   document.querySelectorAll(seletor).forEach((elemento) => {
     elemento.remove();
   });
-  tarefas = somenteCompletas
-    ? tarefas.filter((tarefa) => !tarefa.completa)
-    : [];
-  atualizarTarefas();
+  filmes = somenteCompletas ? filmes.filter((filme) => !filme.completa) : [];
+  atualizarFilmes();
 };
 
-btRemoverTarefasConcluidas.onclick = () => removerTarefas(true);
-btRemoverTarefasTodas.onclick = () => removerTarefas(false);
+btRemoverFilmesConcluidos.onclick = () => removerFilmes(true);
+btRemoverFilmesTodos.onclick = () => removerFilmes(false);

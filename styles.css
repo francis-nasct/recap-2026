@@ -244,11 +244,11 @@ h6 {
   position: relative;
 }
 
-.app__section-task-container {
+.app__section-movie-container {
   min-height: 75vh;
 }
 
-.app__section-task-header__ul {
+.app__section-movie-header__ul {
   display: none;
   position: absolute;
   z-index: 10;
@@ -258,8 +258,8 @@ h6 {
   padding: 1.6rem;
 }
 
-.app__section-task-header__ul:hover,
-.app_button-more:hover ~ .app__section-task-header__ul {
+.app__section-movie-header__ul:hover,
+.app_button-more:hover ~ .app__section-movie-header__ul {
   display: block;
   text-align: right;
   border-radius: 0.8rem;
@@ -267,11 +267,11 @@ h6 {
   background: var(--fundo-modal-2, #1b293b);
 }
 
-.app__section-task-header__li {
+.app__section-movie-header__li {
   margin: 1.6rem 0;
 }
 
-.app__section-task-header__li__button {
+.app__section-movie-header__li__button {
   width: 100%;
   border: none;
   cursor: pointer;
@@ -290,13 +290,13 @@ h6 {
   display: none;
 }
 
-.app__section-task-container {
+.app__section-movie-container {
   display: flex;
   align-items: center;
   flex-direction: column;
 }
 
-.app__section-task-content {
+.app__section-movie-content {
   width: 59rem;
   max-width: 90%;
   color: #fff;
@@ -312,14 +312,14 @@ h6 {
   font-family: Montserrat;
 }
 
-.app__section-tasks-heading {
+.app__section-movies-heading {
   font-size: 2.6rem;
   font-style: normal;
   font-weight: 400;
   line-height: 120%;
 }
 
-.app__section-task-header {
+.app__section-movie-header {
   display: flex;
   justify-content: space-between;
 }
@@ -334,12 +334,12 @@ h6 {
   align-items: center;
 }
 
-.app__section-task-list {
+.app__section-movie-list {
   margin-top: 2.4rem;
   margin-bottom: 4rem;
 }
 
-.app__section-task-list-item {
+.app__section-movie-list-item {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -352,7 +352,7 @@ h6 {
   cursor: pointer;
 }
 
-.app__section-task-list-item-description {
+.app__section-movie-list-item-description {
   flex-grow: 1;
   margin: 0;
   font-size: 1.8rem;
@@ -363,20 +363,20 @@ h6 {
   font-family: Montserrat;
 }
 
-.app__section-task-list-item-complete.app__section-task-list-item {
+.app__section-movie-list-item-complete.app__section-movie-list-item {
   background: var(--fundo-card-concludo);
   cursor: inherit;
 }
 
-.app__section-task-list-item-active.app__section-task-list-item {
+.app__section-movie-list-item-active.app__section-movie-list-item {
   border: 2px solid #fff;
 }
 
-.app__section-task-list-item-complete .app__section-task-icon-status circle {
+.app__section-movie-list-item-complete .app__section-movie-icon-status circle {
   fill: #00f4bf;
 }
 
-.app__form-add-task {
+.app__form-add-movie {
   padding: 1.6rem;
   border-radius: 0.8rem;
   background: var(--fundo-card);
@@ -440,7 +440,7 @@ h6 {
   background: var(--azul-profundo);
 }
 
-.app__button--add-task {
+.app__button--add-movie {
   border: none;
   cursor: pointer;
   outline: inherit;
@@ -516,7 +516,7 @@ h6 {
     height: 30px;
   }
 
-  .app__section-active-task {
+  .app__section-active-movie {
     gap: 2rem;
   }
 }
