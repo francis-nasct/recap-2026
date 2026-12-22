@@ -27,15 +27,19 @@ function criarElementoTarefa(tarefa) {
             <path d="M9 16.1719L19.5938 5.57812L21 6.98438L9 18.9844L3.42188 13.4062L4.82812 12L9 16.1719Z" fill="#01080E"></path>
         </svg>
     `;
-  // svg.onclick = () => {
-  //   liTarefaSelecionada.classList.remove("app__section-task-list-item-active");
-  //   liTarefaSelecionada.classList.add("app__section-task-list-item-complete");
-  //   liTarefaSelecionada
-  //     .querySelector("button")
-  //     .setAttribute("disabled", "disabled");
-  //   tarefaSelecionada.completa = true;
-  //   atualizarTarefas();
-  // };
+
+  svg.onclick = () => {
+    if (tarefa.completa) {
+      li.classList.remove("app__section-task-list-item-complete");
+      li.querySelector("button").removeAttribute("disabled");
+      tarefa.completa = false;
+    } else {
+      li.classList.add("app__section-task-list-item-complete");
+      li.querySelector("button").setAttribute("disabled", "disabled");
+      tarefa.completa = true;
+    }
+    atualizarTarefas();
+  };
 
   const paragrafo = document.createElement("p");
   paragrafo.textContent = tarefa.descricao;
