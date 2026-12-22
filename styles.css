@@ -104,18 +104,18 @@ h6 {
 }
 
 .app__header-title {
-  margin: 40px auto;
+  margin: 55px auto;
   text-align: center;
 }
 
 .app__title,
 .app__header-title {
   line-height: 150%;
-  font-size: 5.2rem;
+  font-size: 4.2rem;
   font-style: normal;
   color: var(--color-secondary);
   font-weight: 200;
-  max-width: 46rem;
+  max-width: 53rem;
 }
 
 .app__title-strong {
@@ -302,16 +302,6 @@ h6 {
   color: #fff;
 }
 
-.app__section-active-task {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 6rem;
-  padding: 4rem 0;
-  border-bottom: 1px solid #144480;
-  margin-bottom: 4rem;
-}
-
 .app__form-textarea,
 .app__form-textarea::placeholder {
   font-size: 2rem;
@@ -320,14 +310,6 @@ h6 {
   line-height: 150%;
   white-space: nowrap;
   font-family: Montserrat;
-}
-
-.app__section-active-task-description {
-  font-family: Montserrat;
-  font-size: 2.8rem;
-  font-style: normal;
-  font-weight: 600;
-  line-height: 150%;
 }
 
 .app__section-tasks-heading {
@@ -350,14 +332,6 @@ h6 {
   background-color: transparent;
   display: flex;
   align-items: center;
-}
-
-.app__section-active-task-label {
-  font-family: Montserrat;
-  font-size: 2.25rem;
-  font-style: normal;
-  font-weight: 400;
-  line-height: 150%;
 }
 
 .app__section-task-list {

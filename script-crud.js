@@ -3,9 +3,6 @@ const formAdicionarTarefa = document.querySelector(".app__form-add-task");
 const textarea = document.querySelector(".app__form-textarea");
 const ulTarefas = document.querySelector(".app__section-task-list");
 const btCancelar = document.querySelector(".app__form-footer__button--cancel");
-const paragrafoDescricaoTarefa = document.querySelector(
-  ".app__section-active-task-description",
-);
 const btRemoverTarefasConcluidas = document.querySelector(
   "#btn-remover-concluidas",
 );
@@ -73,14 +70,12 @@ function criarElementoTarefa(tarefa) {
           elemento.classList.remove("app__section-task-list-item-active");
         });
       if (tarefaSelecionada == tarefa) {
-        paragrafoDescricaoTarefa.textContent = "";
         tarefaSelecionada = null;
         liTarefaSelecionada = null;
         return;
       }
       tarefaSelecionada = tarefa;
       liTarefaSelecionada = li;
-      paragrafoDescricaoTarefa.textContent = tarefa.descricao;
       li.classList.add("app__section-task-list-item-active");
     };
   }
